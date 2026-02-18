@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Claude Chat</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        #chat { border:1px solid #ccc; padding:10px; height:300px; overflow-y:auto; }
+        .user { color: blue; }
+        .bot { color: green; }
+    </style>
+</head>
+<body>
+<h2>Claude Chat</h2>
+
+<div id="chat"></div>
+
+<input id="message" type="text" placeholder="Type message">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+async function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    const message = input.value;
+    input.value = "";
+
+    chat.innerHTML += `<div class="user"><b>You:</b> ${message}</div>`;
+
+    const response = await fetch("http://localhost:3000/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+    chat.innerHTML += `<div class="bot"><b>Claude:</b> ${data.reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
